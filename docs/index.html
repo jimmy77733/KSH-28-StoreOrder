@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<title>店內備料叫貨</title>
+<meta name="description" content="輸入當日銷售數據，預估青菜、醉雞與排骨的叫貨量">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>店內備料叫貨</h1>
+  <p>給當日銷售數據，立刻算要叫多少</p>
+  <p id="date-label" class="date-label"></p>
+</header>
+
+<main>
+  <section class="card" aria-label="輸入銷售數據">
+    <h2>1. 輸入銷售數據</h2>
+
+    <label class="field-label" for="sales-text">貼上銷售訊息（文字）</label>
+    <textarea id="sales-text" rows="6" placeholder="把整份銷售清單貼在這裡，例如：&#10;日期&#10;40 高麗菜 數量&#10;403 高麗菜（小） 數量&#10;57 紹興醉雞 數量"></textarea>
+    <button id="parse-text" class="primary" type="button">辨識文字並填入欄位</button>
+
+    <div class="divider"><span>或</span></div>
+
+    <button id="pick-image" class="primary outline" type="button">上傳銷售截圖／照片</button>
+    <input id="image-file" type="file" accept="image/*" hidden>
+    <p class="hint">也可以直接貼上圖片。長截圖會自動切段辨識，圖片只在這支手機上處理，不會上傳。</p>
+    <img id="image-preview" alt="已選取的銷售截圖預覽" hidden>
+    <p id="ocr-status" class="status" role="status"></p>
+
+    <div id="warnings" class="warnings" hidden></div>
+  </section>
+
+  <section class="card" id="review-section" aria-label="核對份數">
+    <h2>2. 核對份數</h2>
+    <p class="hint">辨識結果會填在這裡，請檢查修正；也可以直接手動輸入。改完下方叫貨量即時更新。</p>
+    <div id="review"></div>
+  </section>
+
+  <section class="card" aria-label="建議叫貨量">
+    <h2>3. 建議叫貨量</h2>
+    <div id="results" class="results"></div>
+    <pre id="copy-preview" aria-label="叫貨清單預覽"></pre>
+  </section>
+
+  <details class="card settings">
+    <summary>換算設定</summary>
+    <div id="settings-body"></div>
+    <p class="hint">設定只存在這支手機的瀏覽器裡。地瓜葉公斤以「單位數 × 4 公斤」顯示；菠菜／A菜／空心菜／莧菜以「件」叫貨，公斤為預估用量。</p>
+  </details>
+
+  <button id="clear-all" class="ghost danger" type="button">清除全部，重新輸入</button>
+</main>
+
+<footer class="action-bar">
+  <button id="copy-list" class="primary big" type="button">一鍵複製叫貨清單</button>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

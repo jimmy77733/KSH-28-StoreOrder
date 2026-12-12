@@ -1,0 +1,12 @@
+{
+  "name": "店內備料叫貨",
+  "short_name": "備料叫貨",
+  "description": "輸入當日銷售數據，預估青菜、醉雞與排骨的叫貨量",
+  "lang": "zh-Hant",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#14532d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

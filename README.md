@@ -19,11 +19,12 @@ python3 -m http.server 8000 --directory docs
 
 直接開 `docs/index.html` 也能用文字/手動功能；PWA 離線與複製功能建議用 http(s) 開。
 
-## GitHub Pages 部署（尚未發布，需店方確認工具可公開）
+## GitHub Pages 部署
 
-1. 建 repo，把本專案推上去（注意：銷售樣本、截圖不要進 repo）。
-2. Settings → Pages → Source 選 `main` 分支的 `/docs` 資料夾。
-3. 網址為 `https://<帳號>.github.io/<repo>/`，可做 QR Code 給店員、加到手機主畫面。
+已發布（2026-12-12）：公開 repo `jimmy77733/KSH-28-StoreOrder`，
+網站 https://jimmy77733.github.io/KSH-28-StoreOrder/
+Pages 來源為 `main` 分支的 `/docs` 資料夾，推送 main 後自動重新部署。
+`tests/` 與任務清單含銷售樣本，不進公開 repo。
 
 注意：GitHub Pages 網站預設公開，即使 repo 私人，拿到網址的人都能開；
 品號與換算條件等於公開。銷售數據不經過伺服器：計算與 OCR 都在手機瀏覽器執行，
